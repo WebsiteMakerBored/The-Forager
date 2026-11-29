@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>Reservations | The Forager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="reservations">
+  <div id="site-header"></div>
+  <main id="main-content" class="page-main">
+    <section class="page-intro">
+      <p class="eyebrow">The Forager</p>
+      <h1>Reservations</h1>
+      <p>Send a reservation request by email or call <a href="tel:+12316486052">231-648-6052</a>.</p>
+    </section>
+    <section class="reservation-layout">
+      <form id="reservation-form" class="reservation-form">
+        <div class="form-grid">
+          <label>Name
+            <input name="name" autocomplete="name" required>
+          </label>
+          <label>Phone
+            <input name="phone" type="tel" autocomplete="tel" required>
+          </label>
+          <label>Date
+            <input name="date" type="date" required>
+          </label>
+          <label>Time
+            <input name="time" type="time" required>
+          </label>
+          <label>Party size
+            <input name="party" type="number" min="1" max="30" step="1" required>
+          </label>
+          <label class="full-field">Notes
+            <textarea name="notes" rows="4" placeholder="Optional"></textarea>
+          </label>
+        </div>
+        <button class="button button-primary" type="submit">Send request by email</button>
+        <p class="form-note">This is a request, not a confirmed booking. The restaurant must confirm your reservation.</p>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="reservation-contact">
+        <h2>Prefer to call?</h2>
+        <p><a class="phone-large" href="tel:+12316486052">231-648-6052</a></p>
+        <p>101 E Edgerton St<br>Howard City, MI 49329</p>
+        <a class="text-link" href="https://maps.app.goo.gl/evbYLNfs9zvjQimW7" target="_blank" rel="noopener noreferrer">Get directions</a>
+      </aside>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
