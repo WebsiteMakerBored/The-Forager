@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -32,6 +32,18 @@ jobs:
           mkdir -p site
           unzip -q the-forager-github-pages-fixed.zip -d site
           test -f site/index.html
+
+      - name: Put website files in the repository root
+        run: |
+          cp site/index.html site/*.html site/styles.css site/script.js site/.nojekyll .
+          cp -R site/assets .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html *.html styles.css script.js .nojekyll assets
+          if ! git diff --cached --quiet; then
+            git commit -m "Add website files to repository root"
+            git push
+          fi
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
